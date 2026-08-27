@@ -1,0 +1,24 @@
+.section {
+  padding: 76px 0;
+  background: var(--white);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 30px;
+}
+
+.copy {
+  color: var(--asphalt);
+  font-size: 16px;
+  line-height: 1.7;
+}

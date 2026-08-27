@@ -1,0 +1,32 @@
+.bar {
+  background: var(--route-navy);
+  border-bottom: 3px solid var(--dispatch-amber);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 40px;
+  padding: 18px 24px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dispatch-amber);
+  flex-shrink: 0;
+}

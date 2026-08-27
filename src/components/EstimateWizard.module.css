@@ -1,0 +1,403 @@
+.page {
+  min-height: calc(100vh - 76px);
+  background: var(--paper);
+  padding: 40px 0 64px;
+}
+
+.container {
+  max-width: 640px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Trust badge */
+.trustBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-navy);
+}
+
+.trustIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Progress bar — connected numbered circles */
+.progressBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.progressItem {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 160px;
+}
+
+.progressStepWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressCircle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  border: 2px solid var(--line);
+  background: var(--white);
+  color: var(--asphalt-light);
+  flex-shrink: 0;
+}
+
+.progressCircle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.progressCircle.current {
+  border-color: var(--dispatch-amber);
+  background: var(--dispatch-amber);
+  color: var(--deep-navy);
+}
+
+.progressCircle.complete {
+  border-color: var(--ink-navy);
+  background: var(--ink-navy);
+  color: var(--white);
+}
+
+.progressLabel {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--asphalt);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.progressLine {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  margin: 0 6px;
+  margin-top: 17px;
+  transition: background 0.2s ease;
+}
+
+.lineComplete {
+  background: var(--ink-navy);
+}
+
+/* Card — flat, page-integrated */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+}
+
+.step {
+  flex: 1;
+}
+
+.stepTitle {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.stepHint {
+  color: var(--asphalt);
+  font-size: 14.5px;
+  margin-bottom: 26px;
+}
+
+/* Step 1 — Yes/No option cards */
+.optionRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.optionCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+  min-height: 118px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.optionCard:hover {
+  border-color: var(--asphalt-light);
+}
+
+.optionSelected {
+  border-color: var(--dispatch-amber);
+  background: #FFF8EA;
+}
+
+.wizardOptionTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--asphalt-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--deep-navy);
+  background: var(--white);
+}
+
+.optionSelected .checkbox {
+  border-color: var(--dispatch-amber);
+}
+
+.checkboxChecked {
+  background: var(--dispatch-amber);
+  border-color: var(--dispatch-amber);
+}
+
+.optionLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-navy);
+  line-height: 1.35;
+}
+
+.optionSublabel {
+  font-size: 11.5px;
+  color: var(--asphalt);
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+/* Trip fee notice — fades via max-height/opacity, always mounted */
+.tripFeeNotice {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.3s ease, margin-top 0.3s ease;
+  margin-top: 0;
+}
+
+.tripFeeVisible {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 16px;
+}
+
+.tripFeeNotice p {
+  background: #FFF8EA;
+  border: 1px solid var(--dispatch-amber);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--ink-navy);
+  line-height: 1.5;
+}
+
+/* Step 2 — four cards, 2x2 on mobile */
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.typeCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  min-height: 112px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.typeCard:hover {
+  border-color: var(--asphalt-light);
+}
+
+.typeCard .optionLabel {
+  font-size: 14px;
+}
+
+/* Step 3 — form fields */
+.field {
+  margin-bottom: 18px;
+}
+
+.fieldLabel {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-navy);
+  margin-bottom: 8px;
+}
+
+.input, .textarea {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 13px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-navy);
+  background: var(--white);
+}
+
+.input:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--dispatch-amber);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+/* Nav — pinned to bottom */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--asphalt);
+  padding: 12px 8px;
+}
+
+.backBtn:hover {
+  color: var(--ink-navy);
+}
+
+.nextBtn {
+  background: var(--dispatch-amber);
+  color: var(--deep-navy);
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 15px 30px;
+  border-radius: var(--radius);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.nextBtn:hover:not(:disabled) {
+  background: var(--amber-dark);
+  transform: translateY(-1px);
+}
+
+.nextBtn:disabled {
+  background: var(--line);
+  color: var(--asphalt-light);
+  cursor: not-allowed;
+}
+
+/* Confirmation */
+.confirmWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 60px 0;
+}
+
+.confirmIcon svg {
+  width: 56px;
+  height: 56px;
+}
+
+.confirmTitle {
+  font-size: 26px;
+}
+
+.confirmCopy {
+  color: var(--asphalt);
+  font-size: 15px;
+  max-width: 380px;
+}
+
+.confirmCall {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink-navy);
+  border-bottom: 2px solid var(--dispatch-amber);
+  padding-bottom: 2px;
+}
+
+@media (min-width: 640px) {
+  .typeGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
